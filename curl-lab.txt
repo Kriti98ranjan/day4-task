@@ -1,0 +1,19 @@
+Header Modification--
+
+1.Normal Request Headers
+GET /products?limit=5&skip=10 HTTP/1.1
+Host: dummyjson.com
+User-Agent: curl/8.18.0
+Accept: */*
+
+2.Without User-Agent
+GET /products?limit=5&skip=10 HTTP/1.1
+Host: dummyjson.com
+Accept: */*
+
+3.With Fake Authorization
+GET /products?limit=5&skip=10 HTTP/1.1
+Host: dummyjson.com
+User-Agent: curl/8.18.0
+Accept: */*
+Authorization: Bearer FakeToken123
