@@ -30,19 +30,13 @@ User-Agent: curl/8.18.0
 Accept: */*
 
 Without User-Agent ---
-***** normal_output.txt
-Host: dummyjson.com
-User-Agent: curl/8.18.0
-Accept: */*
-***** no_useragent.txt
 Host: dummyjson.com
 Accept: */*
-
 
 With Fake Authorization ---
-***** normal_output.txt
-Accept: */*
-***** fake_auth.txt
+GET /products?limit=5&skip=10 HTTP/1.1
+Host: dummyjson.com
+User-Agent: curl/8.18.0
 Accept: */*
 Authorization: Bearer FakeToken123
 
@@ -53,7 +47,8 @@ First request: curl -I "https://dummyjson.com/products/1"
 ETag received: "W/"5e6-bX+IgjHKZz+TflDmEXfyyaBO9Hk"
 Status: 200 OK
 
-Second Request (with If-None-Match):-curl -v -H "If-None-Match: W/\"5e6-bX+IgjHKZz+TflDmEXfyyaBO9Hk\"" "https://dummyjson.com/products/1"
+Second Request (with If-None-Match):-
+curl -v -H "If-None-Match: W/\"5e6-bX+IgjHKZz+TflDmEXfyyaBO9Hk\"" "https://dummyjson.com/products/1"
 Status: 304 Not Modified
 
 * Node Server Observation-
